@@ -6,7 +6,11 @@ const userSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
   password: { type: String },
   googleId: { type: String },
-  role: { type: String, enum: ["user", "admin"], default: "user" }
+  role: { 
+    type: String, 
+    enum: ["customer", "seller", "superadmin"], 
+    default: "customer" 
+  }
 }, { timestamps: true });
 
 // Hash password before save
@@ -16,6 +20,7 @@ userSchema.pre("save", async function (next) {
   next();
 });
 
+// Compare password
 userSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
